@@ -14,8 +14,10 @@ built with Three.js. Every component is a separate file:
 | `js/backdrop.js` | Equalizer bars + particles |
 | `js/dancer.js` | Dancer character (body, head, arms, legs, skirt) |
 | `js/animation.js` | Choreography — `draw(t)`, beat-synced, 4 sections |
+| `js/audio.js` | Song player — streams the original YouTube upload, dance syncs to it |
 | `js/main.js` | 30-second loop |
 
 Open `index.html` in a browser (or the GitHub Pages site) and the dance loops.
-The music track itself is not included in this repo; `js/sync-data.js` holds only
-the analysed beat/level data the choreography syncs to.
+Press **Gan chalao** on the page and the song plays in the HTML, streamed from
+the original YouTube upload; the MP3 itself is not hosted in this repo.
+`js/sync-data.js` holds the analysed beat/level data the choreography syncs to.

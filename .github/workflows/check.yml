@@ -7,7 +7,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Syntax-check every component
         run: |
-          for f in js/sync-data.js js/scene.js js/stage.js js/backdrop.js js/dancer.js js/animation.js js/main.js; do
+          for f in js/sync-data.js js/scene.js js/stage.js js/backdrop.js js/dancer.js js/animation.js js/audio.js js/main.js; do
             echo "== $f"; node --check "$f"
           done
           test -f index.html && test -f css/style.css && test -f js/vendor/three.min.js

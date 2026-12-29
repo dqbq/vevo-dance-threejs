@@ -1,2 +1,11 @@
 body { margin: 0; background: #0a0618; overflow: hidden; }
 canvas { display: block; margin: 0 auto; }
+
+#song-bar { position: fixed; left: 12px; bottom: 12px; z-index: 10; display: flex;
+  align-items: center; gap: 10px; background: rgba(10,6,24,.72); color: #fff;
+  padding: 8px 12px; border-radius: 14px; font-family: system-ui, sans-serif; }
+#song-toggle { background: #ff2e88; color: #fff; border: 0; border-radius: 999px;
+  padding: 8px 16px; font-size: 15px; cursor: pointer; }
+#song-title { font-size: 14px; opacity: .9; }
+#song-player { width: 160px; height: 90px; border-radius: 8px; overflow: hidden; }
+@media (max-width: 640px) { #song-player { display: none; } }
