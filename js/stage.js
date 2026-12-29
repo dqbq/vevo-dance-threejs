@@ -147,8 +147,6 @@
   // ---------- LED wall + columns ----------
   const logo = (() => { const c = document.createElement('canvas'); c.width = 1024; c.height = 256; const x = c.getContext('2d');
     x.fillStyle = '#fff'; x.font = '900 150px system-ui, "Segoe UI", Roboto, "DejaVu Sans", sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
-    x.save(); x.translate(512, 100); x.scale(1.0, 1.0); x.fillText('V E V O', 0, 0); x.restore();
-    x.font = '700 70px system-ui, "Segoe UI", Roboto, "DejaVu Sans", sans-serif'; x.fillText('D A N C E', 512, 212);
     const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t; })();
   function ledMaterial(mode, cells) {
     const u = { uT: { value: 0 }, uLevel: { value: 0 }, uKick: { value: 0 }, uHat: { value: 0 }, uSnare: { value: 0 }, uDim: { value: 1 }, uMode: { value: mode }, uCells: { value: new T.Vector2(cells[0], cells[1]) }, uLogo: { value: logo }, uBands: { value: new Float32Array(16) }, uColA: { value: new T.Color(0xff2e88) }, uColB: { value: new T.Color(0x35e6ff) } };
@@ -184,9 +182,6 @@
             // waveform line
             float wy = 0.72 + 0.07 * sin(cuv.x * 18.0 + uT * 4.0) * (0.3 + uLevel) + 0.04 * sin(cuv.x * 41.0 - uT * 7.0);
             if (abs(cuv.y - wy) < 0.012) col += vec3(1.0, 1.0, 1.0) * (0.5 + uSnare * 0.6);
-            // logo
-            vec2 lu = (cuv - vec2(0.5, 0.83)) * vec2(2.4, 2.4) + 0.5;
-            if (lu.x > 0.0 && lu.x < 1.0 && lu.y > 0.0 && lu.y < 1.0) { float a = texture2D(uLogo, vec2(lu.x, lu.y)).a; col += mix(vec3(1.0), uColA, 0.35) * a * (1.1 + uKick * 0.9); }
             float sweep = smoothstep(0.03, 0.0, abs(fract(cuv.y + uT * 0.12) - 0.5) - 0.48); col += uColB * sweep * 0.3;
           } else {
             // column: vertical equaliser with a travelling pulse

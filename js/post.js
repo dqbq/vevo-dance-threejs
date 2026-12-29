@@ -59,19 +59,15 @@
         gl_FragColor = vec4(dc, 1.0);
       }`,
   });
-  // Titles texture: intro wordmark (top) + outro credit (bottom), white on transparent.
+  // Only text in the video: VEVO, bottom-left corner.
   function makeTitles(w, h) {
     const c = document.createElement('canvas'); c.width = Math.round(w); c.height = Math.round(h); const x = c.getContext('2d');
     x.clearRect(0, 0, c.width, c.height);
     const s = c.width / 720;
-    x.textAlign = 'center'; x.textBaseline = 'middle';
-    x.shadowColor = 'rgba(255,46,136,0.9)'; x.shadowBlur = 30 * s;
-    x.fillStyle = '#ffffff'; x.font = `900 ${86 * s}px system-ui, "Segoe UI", Roboto, "DejaVu Sans", sans-serif`;
-    x.fillText('VEVO', c.width / 2, c.height * 0.17);
-    x.shadowColor = 'rgba(53,230,255,0.9)'; x.fillStyle = '#ffd166'; x.font = `800 ${40 * s}px system-ui, "Segoe UI", Roboto, "DejaVu Sans", sans-serif`;
-    x.fillText('D A N C E', c.width / 2, c.height * 0.17 + 66 * s);
-    x.shadowBlur = 0; x.fillStyle = 'rgba(255,255,255,0.85)'; x.font = `600 ${22 * s}px system-ui, "Segoe UI", Roboto, "DejaVu Sans", sans-serif`;
-    x.fillText('Renu Debnath  ·  30s loop', c.width / 2, c.height * 0.17 + 112 * s);
+    x.textAlign = 'left'; x.textBaseline = 'alphabetic';
+    x.shadowColor = 'rgba(255,46,136,0.9)'; x.shadowBlur = 18 * s;
+    x.fillStyle = '#ffffff'; x.font = `900 ${44 * s}px system-ui, "Segoe UI", Roboto, "DejaVu Sans", sans-serif`;
+    x.fillText('VEVO', 28 * s, c.height - 28 * s);
     const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t;
   }
   let titlesA = null, titlesB = null;
@@ -100,8 +96,7 @@
       const sec = B.section;
       uFinal.uFlash.value = Math.max(0, B.hitAt(t, 0.22) * (sec === 5 ? 0.35 : 0.08) + (t >= 24.05 && t < 24.3 ? 0.6 * (1 - (t - 24.05) / 0.25) : 0));
       uFinal.uFade.value = Math.max(t < 0.35 ? 1 - t / 0.35 : 0, t > 29.72 ? (t - 29.72) / 0.28 : 0);
-      const a = t > 0.55 && t < 3.8 ? Math.min(1, (t - 0.55) / 0.6) * Math.min(1, (3.8 - t) / 0.6) : 0;
-      uFinal.uTitleA.value = a; uFinal.uTitleB.value = 0;
+      uFinal.uTitleA.value = 1; uFinal.uTitleB.value = 0;
       quad.material = finalMat; uFinal.tColor.value = sceneRT.texture; uFinal.tDepth.value = sceneRT.depthTexture; uFinal.tBlur.value = rtB.texture;
       renderer.setRenderTarget(null); renderer.render(quadScene, quadCam);
     },
