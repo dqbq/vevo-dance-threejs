@@ -7,8 +7,8 @@ canvas { display: block; margin: 0 auto; }
 #song-toggle { background: #ff2e88; color: #fff; border: 0; border-radius: 999px;
   padding: 8px 16px; font-size: 15px; cursor: pointer; }
 #song-title { font-size: 14px; opacity: .9; }
-#song-player { width: 160px; height: 90px; border-radius: 8px; overflow: hidden; }
-@media (max-width: 640px) { #song-player { display: none; } }
+#song-audio { width: 220px; height: 36px; }
+@media (max-width: 640px) { #song-audio { width: 150px; } #song-title { display: none; } }
 
 #song-overlay { position: fixed; left: 50%; bottom: 110px; transform: translateX(-50%);
   z-index: 11; background: #ff2e88; color: #fff; border: 0; border-radius: 999px;
