@@ -9,3 +9,9 @@ canvas { display: block; margin: 0 auto; }
 #song-title { font-size: 14px; opacity: .9; }
 #song-player { width: 160px; height: 90px; border-radius: 8px; overflow: hidden; }
 @media (max-width: 640px) { #song-player { display: none; } }
+
+#song-overlay { position: fixed; left: 50%; bottom: 110px; transform: translateX(-50%);
+  z-index: 11; background: #ff2e88; color: #fff; border: 0; border-radius: 999px;
+  padding: 14px 28px; font-size: 18px; font-weight: 700; cursor: pointer;
+  box-shadow: 0 8px 30px rgba(255,46,136,.55); }
+#song-toggle:disabled { opacity: .6; cursor: wait; }
