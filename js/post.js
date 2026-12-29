@@ -65,7 +65,6 @@
     x.clearRect(0, 0, c.width, c.height);
     const s = c.width / 720;
     x.textAlign = 'left'; x.textBaseline = 'alphabetic';
-    x.shadowColor = 'rgba(255,46,136,0.9)'; x.shadowBlur = 18 * s;
     x.fillStyle = '#ffffff'; x.font = `900 ${44 * s}px system-ui, "Segoe UI", Roboto, "DejaVu Sans", sans-serif`;
     x.fillText('VEVO', 28 * s, c.height - 28 * s);
     const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t;
